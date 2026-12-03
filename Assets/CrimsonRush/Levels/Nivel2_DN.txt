@@ -1,0 +1,68 @@
+# CRIMSON RUSH · Nivel 2 · Edificio de DN (oficinas de lujo: mármol y dorado)
+# Misma leyenda que el Nivel 1, más:
+#   M mármol resbaladizo (suelo)   O pila de contratos (objetivo)   G compuerta de archivo (requiere todos los contratos)
+#   V silla ejecutiva (vehículo, E)   T trituradora   Y maletín trampa   L plataforma elevadora
+#   s sello volador   g guardia   h Haena (jefa)
+hint: NIVEL 2 · DN — Haena firma la venta del campus: destruye las 4 PILAS DE CONTRATOS y enfréntala
+hint: MÁRMOL RESBALADIZO: aceleras lento y frenas tarde · ¡calcula tus saltos!
+hint: PILA DE CONTRATOS: golpéala (J), lánzale plumas (L) o embístela (Shift) hasta destruirla
+hint: SILLA EJECUTIVA: pulsa E a su lado para montarla · embiste guardias sobre el mármol · E para bajar
+hint: SELLOS VOLADORES: caen en picada y te dejan QUIETO 1 s · los MALETINES muerden si pasas cerca
+hint: TRITURADORAS: no las toques · salta por encima o rompe lo que haya delante
+hint: PLATAFORMA ELEVADORA: súbete y deja que te lleve a los escritorios de arriba
+hint: PUERTA CON LECTOR: necesitas la CREDENCIAL de DN (estaba sobre los escritorios)
+hint: ARCHIVO: los guardias embisten con el tolete · rómpeles el paso con la Embestida
+hint: COMPUERTA DE ARCHIVO: sólo se abre con las 4 pilas de contratos destruidas
+hint: HAENA sólo es vulnerable cuando se ríe a carcajadas · salta su risa sónica y las carpetas-shuriken
+@@ zona 1 · recepción y mármol
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+
+                           c
+                         -----
+
+
+   @  H     H    f  f  f       H O    R   H V    Y  g      g
+##############MMMMMMMMMMMMMMMMMMMMMMMMMMM#####MMMMMMMMMMMMMMMMMM
+################################################################
+@@ zona 2 · oficinas
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 s                                         #
+                                                                           #
+         s                        O                           s            #
+                              --------                                     #
+                                          C                                #
+                   f                   ------                              #
+                 ------
+
+   H         H T      H   L         Y   g       J  R     T        g  O  cH D
+MMMMMMMMMMMMM###########        #####################MMMMMMMMMMMMMMMMMM#####
+########################        ############################################
+@@ zona 3 · archivo
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        #                      #
+                      s                 #                      #
+                                  B   N #       s              #
+                           ------########                      #
+                J                                              #
+              ------                                           #
+
+
+  H     g   Y          L      R     O       T       g  J f f H G
+#####################     ########################################
+#####################     ########################################
+@@ arena · oficina de Haena
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 #
+                                 #
+                   f             #
+                  ----           #
+              f                  #
+             ----           h    #
+                        ##########
+                        ##########
+  R c H E  f          f ##########
+#########MMMMMMMMMMMMMMMMMMMMMMMM#
+##################################

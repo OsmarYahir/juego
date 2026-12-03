@@ -1,0 +1,66 @@
+# CRIMSON RUSH · Nivel 3 · Edificio de Química (ácido y morado)
+# Misma leyenda que los niveles 1 y 2, más:
+#   A charco de ácido   U tubo que gotea ácido   Q gas morado (frena)   I gas verde (invierte la gravedad)
+#   o válvula de gas (objetivo: ciérrala a golpes; disipa el gas morado de su zona)   G compuerta (requiere todas las válvulas)
+#   x matraz explosivo   w Warningbug (jefa)
+hint: NIVEL 3 · QUÍMICA — hay una fuga de gas: cierra las 3 VÁLVULAS (golpéalas) y vence a Warningbug
+hint: CHARCOS DE ÁCIDO: no los pises · los TUBOS goteando ácido también hacen daño
+hint: MATRAZ EXPLOSIVO: corre hacia ti y estalla · rómpelo de lejos con la Pluma (L)
+hint: GAS MORADO: te frena mientras estás dentro · cierra la VÁLVULA de la zona para disiparlo
+hint: GAS VERDE: ¡INVIERTE LA GRAVEDAD! Entra, corre por el TECHO para cruzar el foso y sal por el otro lado
+hint: ALMACÉN: usa la PLATAFORMA ELEVADORA · la Constancia está escondida arriba
+hint: PUERTA CON LECTOR: la CREDENCIAL estaba sobre una mesa del laboratorio
+hint: COMPUERTA DE SEGURIDAD: sólo se abre con las 3 válvulas cerradas
+hint: WARNINGBUG: tras 3 disparos de ácido se SOBRECALIENTA — ¡ahí recibe DAÑO DOBLE!
+@@ zona 1 · laboratorio
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 U    U                                      F
+
+
+
+                    f                 QQQQQQQQQ
+                  -----               QQQQQQQQQ          C
+                                      QQQQQQQQQ       ------
+                                      QQQQQQQQQ
+   @  H   H AA           H x   A  R H QQQQQQQQQ o  J            x  A  c
+########################################################################
+########################################################################
+@@ zona 2 · tubería de gas
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         IIIIIIIIIIIIIII^^IIIUIIIIIIII^^^IIIUIIIIIIIIIII
+         IIIIIIIIfIIIfII^^IIIIIfIIIfII^^^IIIIIfIIIIIIIII
+         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII            QQQQQQQ
+         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII            QQQQQQQ
+         IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII            QQQQQQQ
+  H      IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII  R    x  o QQQQJQQ
+############                                         #######################
+############                                         #######################
+@@ zona 3 · almacén de reactivos
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               #    #       U                   #
+                               #    #                           #
+                         B   N #    #                           #
+                 ------#########    #                           #
+                                    #                           #
+                                    #   QQQQQQQQQ               #
+                                        QQQQQQQQQ
+                                        QQQQQQQQQ
+  H   AA    L       x     x      RH D   QQQQQQQQQ o   J  f f H  G
+##########      ####################################################
+##########      ####################################################
+@@ arena · laboratorio principal
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 #
+                                 #
+                     f           #
+                    ----         #
+             f                   #
+            ----          ----   #
+                                 #
+                                 #
+  R c H E  f              w   f  #
+##################################
+##################################

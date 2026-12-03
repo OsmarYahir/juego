@@ -1,0 +1,144 @@
+# CRIMSON RUSH · Nivel 1 · Edificio de TICs
+# Cada bloque "@@ zona" son 12 filas (fila 0 = techo, filas 10-11 = suelo). Cada carácter = 1 tile.
+# Las zonas se pegan una detrás de otra. Leyenda:
+#   ^ techo      # sólido       - plataforma de un sentido     @ inicio de Crimson
+#   f Pluma Carmesí  c Café  C Credencial  N Constancia (oculta)  J Jaula de estudiante
+#   v Virus caminante   W Onda Wi-Fi   P Interruptor de energía (apaga las W de su zona)
+#   X Servidor explosivo   S Servidor-plataforma (2 alto)   K Cable con chispas (cuelga del techo hasta esa fila)
+#   F Lámina del techo     Z/z inicio/fin de cable-tirolesa  D Puerta con lector (3 alto)
+#   B Pared agrietada (3 alto, se rompe con Embestida)     R Punto de control
+#   H Pista de tutorial (textos "hint:" en orden)   E/e bordes de la arena del jefe   k Kenji
+hint: A/D o ←/→ para CORRER · ESPACIO para saltar · pulsa otra vez en el aire para el DOBLE SALTO
+hint: Corre sin detenerte para llenar el MEDIDOR CARMESÍ · Cada Pluma Carmesí da +1 barra
+hint: ¡Salta el hueco! Si caes pierdes 1 corazón
+hint: Pulsa S (o ↓) mientras corres para DESLIZARTE bajo obstáculos bajos
+hint: Con 3 barras se activa el MODO RUSH (6 s): daño x2 e inmunidad al frenado
+hint: SHIFT (o K) = EMBESTIDA CARMESÍ: gasta 1 barra y rompe paredes agrietadas, cajas y escudos
+hint: J = PATADA · L = PLUMA FILO (a distancia) · El virus se divide al primer golpe · Rompe las JAULAS
+hint: Salta y toca el CABLE del techo para usar la TIROLESA · no pierdes velocidad (ESPACIO para soltarte)
+hint: SALONES CERRADOS: usa servidores y plataformas para cruzar los huecos · hay una jaula arriba
+hint: Las ONDAS WI-FI dañan y frenan cuando brillan · toca el INTERRUPTOR para apagarlas un rato
+hint: CABLES CON CHISPAS: no saltes bajo el primero y deslízate (S) bajo el segundo
+hint: Mira el suelo: una SOMBRA avisa dónde caerá una lámina del techo · la CREDENCIAL está arriba
+hint: SALA DE SERVIDORES: encadena las TIROLESAS · en la isla hay un servidor a punto de explotar
+hint: Los SERVIDORES EXPLOSIVOS se sobrecalientan al pasar y explotan 2 s después · ¡no te detengas!
+hint: La CREDENCIAL abre las puertas con lector · ¿Qué hay detrás de esa pared agrietada de arriba?
+hint: PASILLO FINAL: cruza las ondas en su pausa, deslízate bajo el cable y el techo, y rompe la pared
+hint: Kenji bloquea todo salvo cuando queda EXPUESTO (brilla dorado, 2 s) al reaparecer · ¡ahí patea (J) o lanza plumas (L)!
+@@ zona 0 · inicio
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+
+                    f f f
+                  -------
+
+
+  @   H           H          H
+##############################   #######
+##############################   #######
+@@ zona 1 · deslizamiento y embestida
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ^^^^^^                        #
+            ^^^^^^                        #
+            ^^^^^^                        #
+            ^^^^^^                        #
+            ^^^^^^                        #
+            ^^^^^^                        #
+            ^^^^^^
+            ^^^^^^
+  H           c         R  H   f f f  H   B
+##############################################
+##############################################
+@@ zona 2 · virus y tirolesa
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+                      Z
+                                             z
+                            f   f   f
+
+
+                    S
+   H     v    J    H
+########################                   #######
+########################                   #######
+@@ zona A · salones cerrados
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+                               fJf
+                             -------
+               f f                       c
+             ------      ---           -----
+                       f
+                     -----
+   H  v        S         R        v            v    v
+##########   ####     ######   #######   ###############
+##########   ####     ######   #######   ###############
+@@ zona 3 · ondas wi-fi, chispas y láminas
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          F    F
+
+
+                                                  C
+
+                                               ------
+                              K
+                                    K
+ H  P     W     W     W    H       v    H          c
+######################################################
+######################################################
+@@ zona B · sala de servidores
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 F                             F
+
+      Z                               Z
+           f    f    f     z               f    f    f    z
+
+
+
+
+ H  S                       R  X    S                         c
+######                     ###########                    ########
+######                     ###########                    ########
+@@ zona 4 · servidores, jaulas, puerta y constancia
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                       #  #
+                                                       #  #
+                                                  B  N #  #
+                                            ############  #
+                                  J                       #
+                                -----                     #
+                    f                 ----
+
+ H    X       X     S            R         v       H      D
+############################################################
+############################################################
+@@ zona C · pasillo final
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              ^^^^^^          #   F
+                              ^^^^^^          #
+                              ^^^^^^          #
+                    f         ^^^^^^          #
+                ---------     ^^^^^^          #
+                              ^^^^^^          #
+                              ^^^^^^
+              K               ^^^^^^
+ H P   W  W       v   v   R      c    W f f   B
+########################################################
+########################################################
+@@ zona 5 · arena del jefe
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             #
+                             #
+                             #
+                             #
+             f       f       #
+            ----    ----     #
+                             #
+                             #
+  R c H E  f           k  f  #
+##############################
+##############################
