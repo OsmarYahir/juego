@@ -30,7 +30,7 @@ namespace CrimsonRush.EditorTools
         public const string Art = Root + "/Art";
         const string Gen = Root + "/Generated";
         const string Au = Root + "/Audio";
-        const int Rows = 12;
+        static int Rows = 12;   // filas del nivel actual (12 en los niveles 1-3; la Rectoría es más alta)
 
         // ------------------------------------------------------------------------------ definición de niveles
         class LevelDef
@@ -45,6 +45,11 @@ namespace CrimsonRush.EditorTools
             public float parTime = 360f;
             public string sheet = "falling_sheet";
             public string objLabel, objDone, objOne, objAll, objMissing;
+            public int rows = 12;
+            public string cage = "cage", door = "door_card";
+            public float doorW = 1.4f;
+            public bool finalLevel;
+            public string ending = "", endingAllRescued = "";
         }
 
         static readonly LevelDef L1 = new LevelDef
@@ -91,7 +96,7 @@ namespace CrimsonRush.EditorTools
             title = "Nivel 3 · Edificio de Química", objective = "Detén la fuga de gas y vence a Warningbug",
             victory = "¡FUGA DE GAS CONTROLADA!",
             constancia = "\"Expediente R-03: Warningbug era una alumna de Química. Vipera la usó en un experimento para vender la patente.\"",
-            next = "", musicLevel = "level_qu", musicBoss = "boss_warningbug", checkpoint = "terminal", credential = "credential",
+            next = "Nivel4_Rectoria", musicLevel = "level_qu", musicBoss = "boss_warningbug", checkpoint = "terminal", credential = "credential",
             bg = new Color(0.07f, 0.05f, 0.09f), farTint = new Color(.55f, .62f, .55f), midTint = new Color(.8f, .85f, .8f),
             nearTint = new Color(.32f, .28f, .38f), decorTint = new Color(.85f, .92f, .85f),
             floorDecor = new[] { "QU/table_dark", "QU/tank", "QU/sink", "QU/flask_set", "QU/tube_rack", "QU/flasks_coil", "QU/tank_big", "QU/table_metal" },
@@ -105,11 +110,37 @@ namespace CrimsonRush.EditorTools
             objAll = "¡Todas las válvulas cerradas! La compuerta de seguridad se abre", objMissing = "válvulas por cerrar",
         };
 
-        static readonly LevelDef[] AllLevels = { L1, L2, L3 };
+        static readonly LevelDef L4 = new LevelDef
+        {
+            key = "RE", levelFile = Root + "/Levels/Nivel4_Rectoria.txt", scenePath = Root + "/Scenes/Nivel4_Rectoria.unity",
+            tiles = "Tiles/RE", genTiles = "Tiles/RE", rows = 52,
+            title = "Nivel 4 · Rectoría", objective = "Sube a la cima, vence a la Rectora Vipera y escapa de la torre",
+            victory = "¡LA UNIVERSIDAD ES DE LOS ESTUDIANTES!",
+            constancia = "\"Expediente R-04: el Consejo Universitario nunca firmó el nombramiento. Vipera jamás fue Rectora: compró la silla.\"",
+            next = "Nivel1_TICs", musicLevel = "level_re", musicBoss = "boss_vipera", checkpoint = "RE/globe_a", credential = "RE/card_id",
+            cage = "RE/cage", door = "RE/door_a", doorW = 2f, sheet = "RE/chandelier_fall",
+            bg = new Color(0.09f, 0.03f, 0.05f), farTint = new Color(.55f, .36f, .4f), midTint = new Color(.8f, .66f, .66f),
+            nearTint = new Color(.3f, .16f, .2f), decorTint = new Color(.95f, .9f, .86f),
+            floorDecor = new[] { "RE/bookshelf_a", "RE/pillar_a", "RE/statue_jackal", "RE/bookshelf_b", "RE/pillar_lion_a", "RE/globe_b",
+                                 "RE/bags_pile", "RE/statue_anubis", "RE/bookshelf_c", "RE/pillar_c", "RE/money_bag_big", "RE/bust" },
+            floorDecorH = new[] { 2.6f, 3.2f, 2.3f, 2.6f, 3.2f, 1.1f, .8f, 2.4f, 2.6f, 3.2f, 1f, .9f },
+            ceilDecor = new[] { "RE/chandelier_a", "RE/chandelier_b", "RE/chandelier_c" },
+            midLayer = new[] { "RE/window_a", "RE/panel_a", "RE/window_b", "RE/panel_b", "RE/window_c", "RE/door_b", "RE/window_d", "RE/panel_c" },
+            midY = 3.2f, midMinH = 3.6f, midMaxH = 4.2f, midGap = 3.6f, midGapRand = 1.2f,
+            nearLayer = new[] { "RE/pillar_b", "RE/bookshelf_d", "RE/pillar_lion_b", "RE/statue_anubis", "RE/pillar_d", "RE/stairs_side" },
+            nearY = 1.4f, nearMinH = 2.2f, nearMaxH = 3.4f, parTime = 600f,
+            finalLevel = true,
+            ending = "La torre de Rectoría cayó, pero el campus sigue en pie. Los fondos de becas vuelven a los estudiantes " +
+                     "y ningún edificio será demolido.\nCrimson nunca había usado su velocidad para algo importante… hasta hoy.\n" +
+                     "«La universidad no se vende. Se recupera a toda velocidad.»",
+            endingAllRescued = "FINAL EXTRA · Rescataste a todos tus compañeros: el campus entero te espera abajo de la torre coreando tu nombre. ¡CRIMSON! ¡CRIMSON!",
+        };
+
+        static readonly LevelDef[] AllLevels = { L1, L2, L3, L4 };
         static LevelDef cur = L1;
 
         // ------------------------------------------------------------------------------ menú
-        [MenuItem("Crimson Rush/Construir TODO (Niveles 1, 2 y 3)", priority = 0)]
+        [MenuItem("Crimson Rush/Construir TODO (Niveles 1 a 4)", priority = 0)]
         public static void BuildAll() => Build(AllLevels);
 
         [MenuItem("Crimson Rush/Construir sólo Nivel 1", priority = 1)]
@@ -120,6 +151,9 @@ namespace CrimsonRush.EditorTools
 
         [MenuItem("Crimson Rush/Construir sólo Nivel 3", priority = 3)]
         public static void BuildL3() => Build(new[] { L3 });
+
+        [MenuItem("Crimson Rush/Construir sólo Nivel 4 (Rectoría · jefa final)", priority = 4)]
+        public static void BuildL4() => Build(new[] { L4 });
 
         static void Build(LevelDef[] defs)
         {
@@ -170,11 +204,13 @@ namespace CrimsonRush.EditorTools
         }
 
         // ------------------------------------------------------------------------------ importación
-        static readonly HashSet<string> TopPivot = new HashSet<string> { "cable_spark", "cable_hang", "pipe_drip", "pipe_drip2", "pipe_broken", "ceiling_sheet" };
+        static readonly HashSet<string> TopPivot = new HashSet<string> { "cable_spark", "cable_hang", "pipe_drip", "pipe_drip2", "pipe_broken", "ceiling_sheet",
+            "chandelier_a", "chandelier_b", "chandelier_c", "camera" };
         static readonly HashSet<string> CenterPivot = new HashSet<string> {
             "falling_sheet", "wifi_wave", "feather", "feather_blade", "coffee", "credential", "constancia", "chip", "debris", "debris2", "shadow", "router_wave",
             "folder", "paper_fly", "paper_loose", "debris_tile", "debris_wood", "card_id", "haena_folder",
-            "acid_blob", "bomb", "gas_purple", "gas_green_up", "gas_pink", "gas_green", "gas_purple_angry", "gas_green_broken", "glass" };
+            "acid_blob", "bomb", "gas_purple", "gas_green_up", "gas_pink", "gas_green", "gas_purple_angry", "gas_green_broken", "glass",
+            "vipera_sack", "vipera_sack_spin", "vipera_coin", "torreta_coinburst", "coin", "coin2", "chandelier_fall", "card_id", "card_id2", "card_small" };
 
         public static void Configure(TextureImporter imp, string path)
         {
@@ -189,7 +225,7 @@ namespace CrimsonRush.EditorTools
             imp.textureCompression = TextureImporterCompression.Uncompressed;
 
             float ppu = 100f; Vector2 pivot = new Vector2(.5f, .5f);
-            if (path.Contains("/Characters/")) { ppu = 115f; pivot = CenterPivot.Contains(file) ? new Vector2(.5f, .5f) : new Vector2(.5f, 0f); }
+            if (path.Contains("/Characters/")) { ppu = 115f; pivot = CenterPivot.Contains(file) || file.StartsWith("dron_") ? new Vector2(.5f, .5f) : new Vector2(.5f, 0f); }
             else if (path.Contains("/Tiles/"))
             {
                 imp.GetSourceTextureWidthAndHeight(out int w, out int h);
@@ -314,6 +350,17 @@ namespace CrimsonRush.EditorTools
                 C("fly", Cat(F("warningbug", "fly", 0, 3), F("warningbug", "flyb", 0)), 12, true),
                 C("drop", F("warningbug", "fly", 1), 1, true),
             });
+            controllers["vipera"] = MakeController("Vipera", new[] {
+                C("idle", F("vipera", "idle", 0, 1, 2, 3, 4, 3, 2, 1), 7, true),
+                C("slither", F("vipera", "slither", R(0, 3)), 10, true),
+                C("throw", F("vipera", "throw", 0, 1), 7, false),
+                C("rain", F("vipera", "rain", R(0, 5)), 9, false),
+                C("bite", F("vipera", "bite", 1, 3), 8, true),
+                C("spit", F("vipera", "bite", 0, 2), 8, true),
+                C("hurt", F("vipera", "hurt", R(0, 3)), 10, false),
+                C("dizzy", F("vipera", "defeat", 1), 1, true),
+                C("defeat", F("vipera", "defeat", 0), 1, true),
+            });
             AssetDatabase.SaveAssets();
         }
 
@@ -410,6 +457,7 @@ namespace CrimsonRush.EditorTools
 
         static Level Parse()
         {
+            Rows = cur.rows;
             var lines = File.ReadAllLines(cur.levelFile);
             var lv = new Level();
             var blocks = new List<string[]>();
@@ -447,6 +495,7 @@ namespace CrimsonRush.EditorTools
             BuildMaterials();
             if (tiles.Count == 0) BuildTiles();
             var lv = Parse();
+            bool tall = Rows != 12;
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             int lGround = L("Ground"), lPlayer = L("Player"), lEnemy = L("Enemy");
 
@@ -457,7 +506,7 @@ namespace CrimsonRush.EditorTools
             cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = cur.bg;
             camGo.transform.position = new Vector3(11f, 6f, -10f);
             var follow = camGo.AddComponent<CameraFollow>();
-            follow.minBounds = new Vector2(10.7f, 6f); follow.maxBounds = new Vector2(lv.width - 10.7f, 6f);
+            follow.minBounds = new Vector2(10.7f, 6f); follow.maxBounds = new Vector2(lv.width - 10.7f, Rows - 6f);
 
             var lightGo = new GameObject("Global Light 2D");
             var light = lightGo.AddComponent<Light2D>();
@@ -468,6 +517,7 @@ namespace CrimsonRush.EditorTools
             var gm = gmGo.AddComponent<GameManager>();
             gm.levelName = cur.title; gm.objective = cur.objective; gm.victoryTitle = cur.victory;
             gm.constanciaText = cur.constancia; gm.nextScene = cur.next; gm.parTime = cur.parTime;
+            gm.finalLevel = cur.finalLevel; gm.endingText = cur.ending; gm.endingAllRescued = cur.endingAllRescued;
             gm.killY = -4f;
             gm.totalStudents = Count(lv, 'J');
             gm.totalContracts = Count(lv, 'O') + Count(lv, 'o');
@@ -480,7 +530,7 @@ namespace CrimsonRush.EditorTools
             var hudGo = new GameObject("HUD");
             var hud = hudGo.AddComponent<HUD>();
             hud.heart = S("UI/heart"); hud.heartEmpty = S("UI/heart_empty");
-            hud.credential = Prop(cur.credential); hud.cage = Prop("cage"); hud.constancia = Prop("constancia"); hud.feather = Prop("feather");
+            hud.credential = Prop(cur.credential); hud.cage = Prop(cur.cage); hud.constancia = Prop("constancia"); hud.feather = Prop("feather");
 
             // --- audio
             camGo.AddComponent<AudioListener>();
@@ -553,12 +603,17 @@ namespace CrimsonRush.EditorTools
             var zipEnds = new List<Vector2>();
             int waveIdx = 0;
             Vector2 spawn = new Vector2(2.5f, 2f);
-            int arenaX = -1;
+            int arenaX = -1, arenaRow = 9;
             Vector2 bossPos = Vector2.zero; char bossChar = '\0';
+            // Nivel 4: ruta de Vipera, derrumbe, barreras y salida
+            var perches = new List<Vector2>();
+            Vector2 roofStart = Vector2.zero, roofEnd = Vector2.zero, cp2 = Vector2.zero, cp3 = Vector2.zero, collapseAt = Vector2.zero;
+            int roofEndX = -1, roofEndRow = 0;
+            bool hasCollapse = false;
 
             for (int x = 0; x < lv.width; x++)
                 for (int r = 0; r < Rows; r++)
-                    if (lv.At(x, r) == 'E') arenaX = x;
+                    if (lv.At(x, r) == 'E') { arenaX = x; arenaRow = r; }
 
             BuildGas(lv, hazards, 'Q', GasZone.Kind.Slow);
             BuildGas(lv, hazards, 'I', GasZone.Kind.Invert);
@@ -574,7 +629,7 @@ namespace CrimsonRush.EditorTools
                         case '@': spawn = p; break;
                         case 'H':
                         {
-                            var go = Obj($"Pista_{hintIdx + 1}", tutorial, new Vector2(p.x, 6f), IgnoreRaycast);
+                            var go = Obj($"Pista_{hintIdx + 1}", tutorial, new Vector2(p.x, tall ? p.y + 4f : 6f), IgnoreRaycast);
                             var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(5f, 10f);
                             var h = go.AddComponent<TutorialHint>();
                             h.text = hintIdx < lv.hints.Count ? lv.hints[hintIdx] : "";
@@ -593,7 +648,7 @@ namespace CrimsonRush.EditorTools
                         case 'J':
                         {
                             var go = Obj("JaulaEstudiante", props, p, IgnoreRaycast);
-                            var sr = Spr(go.transform, Prop("cage"), 6, Vector2.zero); FitHeight(sr, 1.7f);
+                            var sr = Spr(go.transform, Prop(cur.cage), 6, Vector2.zero); FitHeight(sr, 1.7f);
                             var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(1.3f, 1.7f); box.offset = new Vector2(0, .85f);
                             var cg = go.AddComponent<StudentCage>(); cg.requiresDash = false; cg.hp = 2; cg.debris = Prop("debris2");
                             break;
@@ -650,7 +705,7 @@ namespace CrimsonRush.EditorTools
                         }
                         case 'K':
                         {
-                            float tip = Bottom(r), top = Rows - 1;
+                            float tip = Bottom(r), top = CeilY(lv, x, r);
                             var go = Obj("CableChispas", hazards, new Vector2(p.x, tip), IgnoreRaycast);
                             var lr = new GameObject("cable").AddComponent<LineRenderer>();
                             lr.transform.SetParent(go.transform, false);
@@ -665,7 +720,7 @@ namespace CrimsonRush.EditorTools
                         }
                         case 'F':
                         {
-                            var go = Obj("LaminaTecho", hazards, new Vector2(p.x, Rows - 1.7f), IgnoreRaycast);
+                            var go = Obj(cur == L4 ? "Candelabro" : "LaminaTecho", hazards, new Vector2(p.x, CeilY(lv, x, r) - .7f), IgnoreRaycast);
                             var sh = go.AddComponent<FallingSheet>();
                             sh.sheet = Spr(go.transform, Prop(cur.sheet), 9, Vector2.zero); FitHeight(sh.sheet, 1.3f);
                             sh.shadow = Spr(go.transform, Prop("shadow"), 1, Vector2.zero);
@@ -678,7 +733,7 @@ namespace CrimsonRush.EditorTools
                         case 'D':
                         {
                             var go = Obj("PuertaLector", props, p, lGround);
-                            var sr = Spr(go.transform, Prop("door_card"), 4, Vector2.zero); FitSize(sr, 1.4f, 3f);
+                            var sr = Spr(go.transform, Prop(cur.door), 4, Vector2.zero); FitSize(sr, cur.doorW, 3f);
                             var lamp = MakeLamp(go.transform, new Vector2(.42f, 1.45f));
                             var box = go.AddComponent<BoxCollider2D>(); box.size = new Vector2(1f, 3f); box.offset = new Vector2(0, 1.5f); box.sharedMaterial = noFriction;
                             var d = go.AddComponent<KeycardDoor>(); d.solid = box; d.sprite = sr; d.lamp = lamp;
@@ -763,7 +818,7 @@ namespace CrimsonRush.EditorTools
                         }
                         case 'U':
                         {
-                            var go = Obj("TuboAcido", hazards, new Vector2(p.x, Rows - 1), IgnoreRaycast);
+                            var go = Obj("TuboAcido", hazards, new Vector2(p.x, CeilY(lv, x, r)), IgnoreRaycast);
                             var sr = Spr(go.transform, Prop("QU/pipe_drip"), 5, Vector2.zero); FitHeight(sr, 1.1f);
                             var d = go.AddComponent<AcidDrip>(); d.dropSprite = Prop("QU/acid_blob"); d.offset = (x % 5) * .3f;
                             break;
@@ -782,7 +837,24 @@ namespace CrimsonRush.EditorTools
                         // ---------------------------------------------------- enemigos y jefes
                         case 'v': MakeVirus(enemies, p, lEnemy); break;
                         case 'E': arenaX = x; break;
-                        case 'k': case 'h': case 'w': bossPos = p; bossChar = c; break;
+                        case 'k': case 'h': case 'w': case 'r': bossPos = p; bossChar = c; break;
+                        // ---------------------------------------------------- Nivel 4 · Rectoría
+                        case 't': MakeTurret(enemies, p); break;
+                        case 'd': MakeDrone(enemies, p + Vector2.up * .5f, lEnemy); break;
+                        case '*': perches.Add(p); break;
+                        case '2': roofStart = p; break;
+                        case '3': roofEnd = p; roofEndX = x; roofEndRow = r; break;
+                        case '4': collapseAt = p; hasCollapse = true; break;
+                        case '7': cp2 = p; break;
+                        case '8': cp3 = p; break;
+                        case '6':
+                        {
+                            var go = Obj("SalidaTorre", props, p, IgnoreRaycast);
+                            var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(1.5f, 6f); box.offset = new Vector2(0, 3f);
+                            go.AddComponent<LevelExit>();
+                            var sr = Spr(go.transform, Prop("RE/door_c"), 4, Vector2.zero); FitHeight(sr, 3f);
+                            break;
+                        }
                     }
                 }
 
@@ -810,13 +882,15 @@ namespace CrimsonRush.EditorTools
             // --- jugador
             var player = MakePlayer(spawn, lPlayer);
             follow.target = player.transform;
-            camGo.transform.position = new Vector3(Mathf.Max(10.7f, spawn.x), 6f, -10f);
+            camGo.transform.position = new Vector3(Mathf.Max(10.7f, spawn.x), Mathf.Clamp(spawn.y + 1.5f, 6f, Rows - 6f), -10f);
 
             // --- jefe y arena
             if (bossChar != '\0' && arenaX >= 0)
             {
+                float arenaBase = tall ? Bottom(arenaRow) : 2f;           // y del suelo de la arena
+                int probeRow = tall ? arenaRow - 8 : 1;
                 int wallX = arenaX + 1;
-                while (wallX < lv.width && !lv.Solid(wallX, 1)) wallX++;
+                while (wallX < lv.width && !lv.Solid(wallX, probeRow)) wallX++;
                 MonoBehaviour boss;
                 if (bossChar == 'k')
                 {
@@ -830,6 +904,26 @@ namespace CrimsonRush.EditorTools
                     wb.arenaMinX = arenaX + 1.5f; wb.arenaMaxX = wallX - .5f; wb.floorY = bossPos.y; wb.flyY = 7.2f;
                     boss = wb;
                 }
+                else if (bossChar == 'r')
+                {
+                    var v = MakeVipera(enemies, bossPos, lEnemy);
+                    v.arenaMinX = arenaX + 1.5f; v.arenaMaxX = wallX - 1f; v.floorY = bossPos.y;
+                    v.arenaCeilY = CeilY(lv, arenaX + 2, arenaRow);
+                    perches.Sort((a, b) => a.y.CompareTo(b.y));
+                    perches.Add(roofStart);
+                    v.perches = perches.ToArray();
+                    v.checkpoint2 = cp2; v.checkpoint3 = cp3;
+                    v.roofEnd = roofEnd;
+                    v.roofCeilY = roofEndX >= 0 ? CeilY(lv, roofEndX, roofEndRow) : roofEnd.y + 7f;
+                    v.trapdoor = BuildBlock(lv, '1', props, lGround, "TrampillaTorre", new Color(1f, .85f, .6f));
+                    v.barriers = BuildBlocks(lv, '5', props, lGround, "BarreraAzotea", new Color(1f, .8f, .55f));
+                    if (hasCollapse) v.collapse = MakeCollapse(hazards, collapseAt, v.roofCeilY);
+                    var tmpl = MakeDrone(enemies, new Vector2(-50f, -50f), lEnemy);
+                    tmpl.name = "DronPrensa_Plantilla"; tmpl.SetActive(false);
+                    v.dronePrefab = tmpl;
+                    v.finalMusic = Music("boss_vipera_final");
+                    boss = v;
+                }
                 else
                 {
                     var h = MakeHaena(enemies, bossPos, lEnemy);
@@ -837,20 +931,20 @@ namespace CrimsonRush.EditorTools
                     boss = h;
                 }
 
-                var arenaGo = Obj("ArenaJefe", props, new Vector2((arenaX + 1 + wallX) * .5f + 1f, 6f), IgnoreRaycast);
+                var arenaGo = Obj("ArenaJefe", props, new Vector2((arenaX + 1 + wallX) * .5f + 1f, arenaBase + 4f), IgnoreRaycast);
                 var abox = arenaGo.AddComponent<BoxCollider2D>(); abox.isTrigger = true; abox.size = new Vector2(wallX - arenaX - 4f, 10f);
                 var arena = arenaGo.AddComponent<BossArena>();
-                var gate = Obj("Compuerta", arenaGo.transform, new Vector2(arenaX + .5f, 2f), lGround);
+                var gate = Obj("Compuerta", arenaGo.transform, new Vector2(arenaX + .5f, arenaBase), lGround);
                 var gs = Spr(gate.transform, Tl("tile_ground_fill"), 2, new Vector2(0, 4.5f));
                 gs.drawMode = SpriteDrawMode.Tiled; gs.size = new Vector2(1f, 9f); gs.color = cur == L1 ? new Color(.7f, .9f, 1f) : new Color(1f, .9f, .7f);
                 var gb = gate.AddComponent<BoxCollider2D>(); gb.size = new Vector2(1f, 9f); gb.offset = new Vector2(0, 4.5f);
                 arena.gates = new[] { gate };
                 arena.boss = boss;
-                arena.cameraCenter = new Vector2(Mathf.Clamp((arenaX + wallX + 1) * .5f, 10.7f, lv.width - 10.7f), 6f);
+                arena.cameraCenter = new Vector2(Mathf.Clamp((arenaX + wallX + 1) * .5f, 10.7f, lv.width - 10.7f), Mathf.Clamp(arenaBase + 4f, 6f, Rows - 6f));
             }
 
             // --- decoración y parallax
-            BuildDecor(lv, deco);
+            if (tall) BuildDecorTall(lv, deco); else BuildDecor(lv, deco);
             BuildParallax(lv, cam);
 
             Directory.CreateDirectory(Path.GetDirectoryName(cur.scenePath));
@@ -865,6 +959,49 @@ namespace CrimsonRush.EditorTools
         {
             for (int r = row + 1; r < Rows; r++) if (lv.Solid(x, r) || lv.At(x, r) == '-') return Bottom(r) + 1f;
             return 0f;
+        }
+
+        /// <summary>y del techo sobre la celda (en los niveles de 12 filas siempre es la fila 0).</summary>
+        static float CeilY(Level lv, int x, int row)
+        {
+            if (Rows == 12) return Rows - 1;
+            for (int r = row - 1; r >= 0; r--) if (lv.Solid(x, r)) return Bottom(r);
+            return Rows - 1;
+        }
+
+        /// <summary>Convierte cada grupo de casillas contiguas de 'ch' en un bloque sólido (trampilla, barreras…).</summary>
+        static GameObject[] BuildBlocks(Level lv, char ch, Transform parent, int layer, string name, Color tint)
+        {
+            var list = new List<GameObject>();
+            var seen = new bool[lv.width, Rows];
+            for (int x0 = 0; x0 < lv.width; x0++)
+                for (int r0 = 0; r0 < Rows; r0++)
+                {
+                    if (seen[x0, r0] || lv.At(x0, r0) != ch) continue;
+                    int minX = x0, maxX = x0, minR = r0, maxR = r0;
+                    var stack = new Stack<(int, int)>(); stack.Push((x0, r0)); seen[x0, r0] = true;
+                    while (stack.Count > 0)
+                    {
+                        var (x, r) = stack.Pop();
+                        minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x); minR = Mathf.Min(minR, r); maxR = Mathf.Max(maxR, r);
+                        foreach (var (nx, nr) in new[] { (x + 1, r), (x - 1, r), (x, r + 1), (x, r - 1) })
+                            if (nx >= 0 && nx < lv.width && nr >= 0 && nr < Rows && !seen[nx, nr] && lv.At(nx, nr) == ch) { seen[nx, nr] = true; stack.Push((nx, nr)); }
+                    }
+                    float w = maxX - minX + 1, h = maxR - minR + 1;
+                    var go = Obj(name, parent, new Vector2(minX + w * .5f, Bottom(maxR)), layer);
+                    var sr = Spr(go.transform, Tl("tile_ground_brick"), 4, new Vector2(0, h * .5f));
+                    sr.drawMode = SpriteDrawMode.Tiled; sr.size = new Vector2(w, h); sr.color = tint;
+                    var box = go.AddComponent<BoxCollider2D>(); box.size = new Vector2(w, h); box.offset = new Vector2(0, h * .5f);
+                    box.sharedMaterial = noFriction;
+                    list.Add(go);
+                }
+            return list.ToArray();
+        }
+
+        static GameObject BuildBlock(Level lv, char ch, Transform parent, int layer, string name, Color tint)
+        {
+            var all = BuildBlocks(lv, ch, parent, layer, name, tint);
+            return all.Length > 0 ? all[0] : null;
         }
 
         static string PickFill(int x, int r)
@@ -1016,6 +1153,64 @@ namespace CrimsonRush.EditorTools
             return w;
         }
 
+        // ---------------------------------------------------------------- Nivel 4 · Rectoría
+        static Sprite[] Frames(string folder, string prefix, int from, int to) =>
+            Enumerable.Range(from, to - from + 1).Select(i => S($"Characters/{folder}/{prefix}_{i:00}")).Where(x => x).ToArray();
+
+        static void MakeTurret(Transform parent, Vector2 pos)
+        {
+            var go = Obj("TorretaDorada", parent, pos, IgnoreRaycast);
+            const string T = "Characters/Torreta/torreta_";
+            var sr = Spr(go.transform, S(T + "idle_00"), 9, Vector2.zero);
+            float k = 1.55f / Mathf.Max(.1f, sr.sprite ? sr.sprite.bounds.size.y : 1f);
+            sr.transform.localScale = new Vector3(k, k, 1);
+            var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(1.2f, 1.5f); box.offset = new Vector2(0, .75f);
+            var t = go.AddComponent<GoldTurret>();
+            t.sprite = sr;
+            t.idle = S(T + "idle_00"); t.charge = S(T + "charge_00"); t.chargeB = S(T + "charge_01"); t.fire = S(T + "fire_00");
+            t.hurt1 = S(T + "hurt_00"); t.hurt2 = S(T + "hurt_01"); t.broken = S(T + "broken_01"); t.rubble = S(T + "rubble");
+            t.coinSprite = Prop("RE/coin");
+        }
+
+        static GameObject MakeDrone(Transform parent, Vector2 pos, int layer)
+        {
+            var go = Obj("DronPrensa", parent, pos, layer);
+            const string D = "Characters/Dron/dron_";
+            var sr = Spr(go.transform, S(D + "fly_00"), 13, Vector2.zero);
+            float k = 1.15f / Mathf.Max(.1f, sr.sprite ? sr.sprite.bounds.size.x : 1f);
+            sr.transform.localScale = new Vector3(k, k, 1);
+            var cc = go.AddComponent<CircleCollider2D>(); cc.isTrigger = true; cc.radius = .5f;
+            var d = go.AddComponent<PressDrone>();
+            d.sprite = sr; d.flyFrames = Frames("Dron", "dron_fly", 0, 5);
+            d.aimSprite = S(D + "flash"); d.fallSprite = S(D + "fall"); d.crashSprite = S(D + "crash"); d.flashSprite = S(D + "flash_big");
+            return go;
+        }
+
+        static ViperaBoss MakeVipera(Transform parent, Vector2 pos, int layer)
+        {
+            var (go, sr, ap, vis) = Character("Vipera_LaRectora", parent, pos, layer, "Characters/Vipera/vipera_idle_00", "vipera", "Vipera", 11, 1.6f);
+            var rb = go.AddComponent<Rigidbody2D>(); rb.bodyType = RigidbodyType2D.Kinematic; rb.freezeRotation = true;
+            var box = go.AddComponent<CapsuleCollider2D>(); box.size = new Vector2(1.1f, 2.1f); box.offset = new Vector2(0, 1.05f);
+            var v = go.AddComponent<ViperaBoss>(); v.visual = vis; v.sprite = sr; v.anim = ap; v.body = box;
+            v.sackSprite = S("Characters/Vipera/vipera_sack"); v.coinSprite = Prop("RE/coin");
+            v.venomSprite = Prop("QU/acid_blob"); v.puddleSprite = Prop("QU/puddle_bubbles");
+            return v;
+        }
+
+        static TowerCollapse MakeCollapse(Transform parent, Vector2 at, float ceilY)
+        {
+            var go = Obj("DerrumbeTorre", parent, at, IgnoreRaycast);
+            var c = go.AddComponent<TowerCollapse>();
+            c.floorY = at.y; c.ceilY = ceilY;
+            c.rubble = new[] { Prop("RE/rubble_a"), Prop("RE/rubble_b"), Prop("RE/tower_b") }.Where(x => x).ToArray();
+            float h = ceilY - at.y + 4f;
+            var wall = Spr(go.transform, S("UI/white"), 29, new Vector2(-20f, h * .5f - 2f));
+            if (wall.sprite) wall.transform.localScale = new Vector3(40f / wall.sprite.bounds.size.x, h / wall.sprite.bounds.size.y, 1);
+            wall.color = new Color(.16f, .07f, .09f);
+            c.wall = wall;
+            return c;
+        }
+
         /// <summary>Agrupa las casillas contiguas de un carácter de gas en rectángulos y crea una nube por cada uno.</summary>
         static void BuildGas(Level lv, Transform parent, char ch, GasZone.Kind kind)
         {
@@ -1076,6 +1271,32 @@ namespace CrimsonRush.EditorTools
                     var sr = Spr(parent, Prop(cur.ceilDecor[rnd.Next(cur.ceilDecor.Length)]), -19, new Vector2(x + .5f, Rows - 1));
                     FitHeight(sr, 1.2f + (float)rnd.NextDouble() * .6f); sr.color = cur.decorTint;
                 }
+        }
+
+        /// <summary>Decoración para niveles altos: busca todos los pisos y techos de cada columna.</summary>
+        static void BuildDecorTall(Level lv, Transform parent)
+        {
+            var rnd = new System.Random(11);
+            bool Free(int x, int r) => lv.At(x, r) == ' ';
+            if (cur.floorDecor.Length > 0)
+                for (int x = 3; x < lv.width - 2; x += rnd.Next(4, 8))
+                    for (int r = 3; r < Rows - 1; r++)
+                    {
+                        if (!lv.Solid(x, r + 1) || !Free(x, r) || !Free(x, r - 1) || !Free(x, r - 2)) continue;
+                        bool roof = false; for (int k = 3; k <= 12 && r - k >= 0; k++) if (lv.Solid(x, r - k)) { roof = true; break; }
+                        if (!roof) continue;
+                        int i = rnd.Next(cur.floorDecor.Length);
+                        var sr = Spr(parent, Prop(cur.floorDecor[i]), -20, new Vector2(x + .5f, Bottom(r)));
+                        FitHeight(sr, cur.floorDecorH[i]); sr.color = cur.decorTint;
+                    }
+            if (cur.ceilDecor.Length > 0)
+                for (int x = 2; x < lv.width - 2; x += rnd.Next(5, 9))
+                    for (int r = 1; r < Rows - 3; r++)
+                    {
+                        if (!lv.Solid(x, r - 1) || !Free(x, r) || !Free(x, r + 1) || !Free(x, r + 2) || !Free(x, r + 3) || !Free(x, r + 4)) continue;
+                        var sr = Spr(parent, Prop(cur.ceilDecor[rnd.Next(cur.ceilDecor.Length)]), -19, new Vector2(x + .5f, Bottom(r - 1)));
+                        FitHeight(sr, 1.3f + (float)rnd.NextDouble() * .5f); sr.color = cur.decorTint;
+                    }
         }
 
         static void BuildParallax(Level lv, Camera cam)

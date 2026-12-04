@@ -32,7 +32,7 @@ namespace CrimsonRush
             if (!p) return;
             float dx = transform.position.x - p.transform.position.x;
             // se activa cuando Crimson se acerca (desde cualquier lado) y está por debajo
-            if (Mathf.Abs(dx) < triggerAhead && p.transform.position.y < home.y) StartCoroutine(Drop());
+            if (Mathf.Abs(dx) < triggerAhead && p.transform.position.y < home.y && p.transform.position.y > groundY - 1.5f) StartCoroutine(Drop());
         }
 
         IEnumerator Drop()

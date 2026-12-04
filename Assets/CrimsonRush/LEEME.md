@@ -1,13 +1,50 @@
-# CRIMSON RUSH · Niveles 1 (TICs), 2 (DN) y 3 (Química) — Unity 2D
+# CRIMSON RUSH · Niveles 1 (TICs), 2 (DN), 3 (Química) y 4 (Rectoría) — Unity 2D
 
 ## Cómo jugarlo
-1. En Unity: menú **Crimson Rush › Construir TODO (Niveles 1, 2 y 3)**
-   (o **Construir sólo Nivel 1 / 2 / 3**). Configura los sprites, crea animaciones + Animator Controllers,
-   tiles y las escenas `Nivel1_TICs`, `Nivel2_DN` y `Nivel3_Quimica` (en ese orden en Build Settings).
+1. En Unity: menú **Crimson Rush › Construir TODO (Niveles 1 a 4)**
+   (o **Construir sólo Nivel 1 / 2 / 3 / 4**). Configura los sprites, crea animaciones + Animator Controllers,
+   tiles y las escenas `Nivel1_TICs`, `Nivel2_DN`, `Nivel3_Quimica` y `Nivel4_Rectoria` (en ese orden en Build Settings).
 2. Abre `Nivel1_TICs` y pulsa **Play**. Al vencer a cada jefe, **ENTER** carga el siguiente nivel.
    Para probar un nivel directamente, abre su escena en `Scenes/` y pulsa Play.
 
 Vuelve a ejecutar el menú cada vez que edites un archivo de `Levels/`.
+
+## Nivel 4 · Rectoría (dificultad alta · NIVEL FINAL) — 352 × 52 tiles
+Rascacielos ostentoso en vino y oro: escalinata de alfombra roja, columnas y estatuas de oro, candelabros, libreros,
+globos y sacos de dinero. Es el **nivel más vertical**: el archivo `Levels/Nivel4_Rectoria.txt` usa bloques de
+**52 filas** (los niveles 1-3 usan 12) y la cámara sigue a Crimson también hacia arriba.
+**Objetivo:** subir a la cima, vencer a **la Rectora Vipera** y **escapar antes de que la torre se derrumbe**.
+
+| Zona | Qué enseña |
+|---|---|
+| 1 · Vestíbulo y escalinata | Escalinata y balcón con **torreta dorada**, credencial, mármol dorado, **candelabros** que caen, guardia, hueco con tirolesa, **dron de prensa** |
+| 2 · La torre | Subida vertical por repisas y plataforma elevadora, torreta, drones, jaula y cuarto secreto con la Constancia |
+| 3 · Biblioteca y despacho | Guardias + drones + torretas a la vez, jaula sobre los libreros, puerta con lector, mármol |
+| Arena | Salón de la Rectora → la torre (fase 2) → la azotea (fase 3) → tirolesa de escape |
+
+- **Torreta dorada** (`GoldTurret`): apunta, brilla y dispara **ráfagas de 3 monedas** a la altura del pecho. Salta,
+  deslízate por debajo (S) o desvíalas con J / L. 3 golpes la destruyen (la Embestida cuenta doble).
+- **Dron de prensa** (`PressDrone`): flota cerca, enfoca la lente y su **flash nubla la pantalla 1 s** (el Modo Rush lo ignora).
+  Si te toca, daña. Muere de un golpe.
+- **Candelabro** (`FallingSheet` con otro sprite): cae cuando pasas debajo; su sombra avisa dónde.
+- **La Rectora Vipera** (`ViperaBoss`, 30 de vida, 3 fases):
+  - Ataques: **sacos de dinero** (caen y revientan en monedas a los 2-3 s), **lluvia de monedas** (destellos en el techo
+    avisan dónde caen; siempre queda un hueco libre) y **mordida venenosa** (se lanza hacia ti y escupe veneno que deja charcos 4 s).
+  - **Punto débil:** un *escudo de becas* bloquea patadas, plumas y Embestidas. Sólo sus **sacos devueltos con la EMBESTIDA**
+    (Shift / K) la dañan (3) y la dejan **MAREADA** unos segundos: ahí sí le entran patadas y plumas.
+  - **Fase 1 · Salón** (30 → 20): pelea en su salón.
+  - **Fase 2 · Escapa por la torre** (20 → 10): rompe el techo y sube por la torre de repisa en repisa; persíguela hacia
+    arriba mientras te lanza sacos, veneno y **drones de prensa**. Arriba se defiende en la azotea.
+  - **Fase 3 · Carrera final** (10 → 0): derrumba la torre y huye por la azotea. **El derrumbe te persigue** (si te
+    alcanza, caes). Al vencerla se abre la barrera: **corre a la tirolesa** y escapa hasta la salida.
+  - Si caes en la fase 2 o 3 vuelves al inicio de **esa** fase (no de toda la pelea). En la arena las plumas reaparecen.
+- **Final:** la pantalla de resultados muestra el final del juego; si rescataste a los 3 compañeros del nivel,
+  también el **final extra**. ENTER vuelve a empezar desde el Nivel 1.
+
+### Leyenda nueva (Nivel 4)
+`t` torreta dorada · `d` dron de prensa · `r` Vipera · `1` trampilla del salón hacia la torre · `*` repisas de Vipera (fase 2)
+· `2` Vipera en la cima · `3` final de la azotea · `4` inicio del derrumbe · `5` barrera (se abre al vencerla)
+· `6` salida (fin del juego) · `7` / `8` puntos de control de las fases 2 y 3.
 
 ## Nivel 3 · Edificio de Química (dificultad media-alta) — 250 tiles
 Laboratorios en ruinas (ácido y morado): pizarrones con fórmulas, tubos que gotean ácido, charcos corrosivos y gas tóxico.
@@ -73,7 +110,8 @@ Al terminar cada nivel se muestra un **rango C–S** (compañeros rescatados, Co
 ## Audio
 Todo el audio es original y está sintetizado por código (`Assets/CrimsonRush/Audio`):
 - **Música:** nivel 1 (synthwave, 124 bpm), jefe Kenji (150 bpm), nivel 2 (funk de oficina, 112 bpm),
-  jefa Haena (144 bpm) y fanfarria de victoria.
+  jefa Haena (144 bpm), nivel 4 (barroco oscuro con órgano y clavecín, 118 bpm), jefa Vipera (150 bpm),
+  carrera final contra Vipera (172 bpm, con campanas de alarma) y fanfarria de victoria.
 - **Efectos:** 52 en total.
 
 `AudioManager` cambia a la música del jefe al entrar en la arena y vuelve a la del nivel si mueres.
@@ -98,7 +136,7 @@ B Sala de servidores (tirolesas encadenadas) · 4 Servidores, puerta y Constanci
 Art/        sprites recortados (Characters, Props, Props/DN, Tiles, Tiles/DN, UI)
 Audio/      Music y SFX (.wav generados)
 Editor/     CrimsonBuilder.cs (menú y constructor de niveles; cada nivel es un LevelDef)
-Levels/     Nivel1_TICs.txt, Nivel2_DN.txt (diseño en texto; la leyenda está en cada archivo)
+Levels/     Nivel1_TICs.txt … Nivel4_Rectoria.txt (diseño en texto; la leyenda está en cada archivo)
 Scripts/    Core · Player · Enemies · Hazards · Level · UI
 Generated/  animaciones, controllers, tiles y materiales (se regeneran con el menú)
 Scenes/     escenas generadas

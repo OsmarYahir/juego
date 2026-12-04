@@ -212,6 +212,9 @@ namespace CrimsonRush
         public void ShowResults(string title, string body)
         {
             resultsTitle.text = title; resultsBody.text = body; resultsBox.SetActive(true);
+            // textos largos (final del juego) se encogen para caber en el recuadro
+            resultsBody.resizeTextForBestFit = true; resultsBody.resizeTextMinSize = 16; resultsBody.resizeTextMaxSize = 34;
+            resultsTitle.resizeTextForBestFit = true; resultsTitle.resizeTextMinSize = 24; resultsTitle.resizeTextMaxSize = 52;
             BossBar(false);
         }
 

@@ -30,6 +30,12 @@ namespace CrimsonRush
         public string objectiveOne = "Contrato destruido";
         public string objectiveAll = "¡Todos los contratos destruidos! La compuerta del archivo se abre";
         public string objectiveMissing = "pilas de contratos por destruir";
+        [Header("Final del juego (Nivel 4)")]
+        [Tooltip("Último nivel: la pantalla de resultados muestra el final del juego.")]
+        public bool finalLevel;
+        [TextArea] public string endingText = "";
+        [Tooltip("Final extra: se añade si rescataste a todos los compañeros del nivel.")]
+        [TextArea] public string endingAllRescued = "";
 
         [Header("Estado (sólo lectura)")]
         public Vector2 checkpoint;
@@ -121,6 +127,14 @@ namespace CrimsonRush
             respawning = false;
         }
 
+        /// <summary>Muerte inmediata (p. ej. te alcanza el derrumbe de la torre): vuelves al punto de control.</summary>
+        public void ForceDeath()
+        {
+            if (respawning || levelComplete) return;
+            deaths++;
+            StartCoroutine(RespawnRoutine(true));
+        }
+
         static IBoss[] FindBosses() => Bosses.All.ToArray();
 
         public void GiveCredential()
@@ -170,9 +184,14 @@ namespace CrimsonRush
             AudioManager.Instance?.Victory();
             int m = (int)(levelTime / 60f), s = (int)(levelTime % 60f);
             string extra = totalContracts > 0 ? $"{objectiveLabel}: {contractsDestroyed}/{totalContracts}\n" : "";
-            string next = string.IsNullOrEmpty(nextScene) ? "Pulsa R para repetir" : "ENTER: siguiente nivel   ·   R: repetir";
+            string next = string.IsNullOrEmpty(nextScene) ? "Pulsa R para repetir"
+                        : finalLevel ? "ENTER: jugar otra vez desde el Nivel 1   ·   R: repetir"
+                        : "ENTER: siguiente nivel   ·   R: repetir";
+            string ending = finalLevel && !string.IsNullOrEmpty(endingText) ? endingText + "\n\n" : "";
+            if (finalLevel && totalStudents > 0 && rescuedStudents >= totalStudents && !string.IsNullOrEmpty(endingAllRescued))
+                ending += endingAllRescued + "\n\n";
             HUD.Instance?.ShowResults(victoryTitle,
-                $"RANGO  {Rank()}\n\nTiempo: {m:00}:{s:00}\nCompañeros rescatados: {rescuedStudents}/{totalStudents}\n" +
+                ending + $"RANGO  {Rank()}\n\nTiempo: {m:00}:{s:00}\nCompañeros rescatados: {rescuedStudents}/{totalStudents}\n" +
                 extra + $"Constancia: {(hasConstancia ? "Sí" : "No")}\n\n{next}");
             if (PlayerController.Instance) PlayerController.Instance.InputLocked = true;
         }

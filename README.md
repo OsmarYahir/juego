@@ -11,10 +11,11 @@ Crimson, un estudiante cardenal con velocidad sobrehumana, recupera los edificio
 | 1 | TICs | Restablecer la red del campus | Kenji, el Zorro Ninja |
 | 2 | DN | Destruir los contratos de venta | Haena, la Hiena Ejecutiva |
 | 3 | Química | Detener la fuga de gas (3 válvulas) | Warningbug, el Escarabajo Bombardero |
+| 4 | Rectoría | Vencer a la Rectora y escapar de la torre | **La Rectora Vipera** (jefa final, 3 fases) |
 
 ## Cómo abrirlo
 1. Abre la carpeta del proyecto con **Unity 6.6 (6000.6.x)** desde Unity Hub.
-2. Menú **Crimson Rush › Construir TODO (Niveles 1, 2 y 3)**.
+2. Menú **Crimson Rush › Construir TODO (Niveles 1 a 4)**.
 3. Abre `Assets/CrimsonRush/Scenes/Nivel1_TICs.unity` y pulsa **Play**.
 
 ## Controles

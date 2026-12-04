@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/CrimsonRush/Scenes/Nivel3_Quimica.unity
     guid: 0e90154a0e6b22044b8936dbddcaf0fe
   - enabled: 1
+    path: Assets/CrimsonRush/Scenes/Nivel4_Rectoria.unity
+    guid: 5b158100a0313844d98f7a2c2adb9f9a
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
